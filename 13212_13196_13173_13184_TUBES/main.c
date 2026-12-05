@@ -170,26 +170,8 @@ int main(){
 				if (strcmp(input1, "0") == 0) break;
 				
 				// JENIS PROPERTI <<<<<<<<<<<<<<<<<<<<<<<<<<<
-				while (1) {
-					CLEAR
-					
-					printf(BACK_BRIGHT_BLACK"ketik dan masukkan 0 kapanpun untuk keluar dari menu"END); NEW_LINE
-					NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK" Tambah Properti ke Sales "END); NEW_LINE
-					NEW_LEFT_MARGIN printf("Sales      : [%s] %s", parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama); NEW_LINE
-					NEW_LINE
-					NEW_LEFT_MARGIN printf("Masukkan No Properti : %d", data_properti.nomor);
-					NEW_LEFT_MARGIN printf("Jenis (tanah/rumah)  : "); FLUSH gets(data_properti.jenis);
-					if (strcmp(data_properti.jenis, "0") == 0) break;
-					
-					if (!isJenisValid(data_properti.jenis)) {
-						ERROR printf(FORE_RED"jenis harus 'tanah' atau 'rumah'"END); NEW_LINE
-						PAUSE
-					} else {
-						break;
-					}
-					
-				}
-				if (strcmp(data_properti.jenis, "0") == 0) break;
+				result = selectJenisProperti("Tambah Properti ke Sales", type);
+				if (result == false) break;
 				
 				// ALAMAT <<<<<<<<<<<<<<<<<<<<<<<<<<<
 				while (1) {
