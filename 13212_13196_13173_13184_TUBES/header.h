@@ -38,6 +38,8 @@
 #define BACK_BRIGHT_CYAN "\x1b[106m"
 #define BACK_BRIGHT_WHITE "\x1b[107m"
 	// shortcut & organization
+#define BORDER "==================="
+#define SPACE " "
 #define PAUSE system("pause");
 #define CLEAR system("cls");
 #define FLUSH fflush(stdin);

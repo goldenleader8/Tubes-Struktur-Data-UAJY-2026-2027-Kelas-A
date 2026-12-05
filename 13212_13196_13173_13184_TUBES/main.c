@@ -12,6 +12,7 @@ int main(){
 	
 	int num;
 	int menu;
+	int idx = 0;
 	
 	double input_double1;
 	
@@ -314,6 +315,19 @@ int main(){
 			
 			case 5: {
 				CLEAR
+				
+				if (isEmpty(parent_first)) {
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					PAUSE
+					break;
+				}
+				
+				CLEAR
+				
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK" Daftar Nama Sales "END); NEW_LINE
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDER); NEW_LINE
+				printNamaSales(parent_first, idx);
+                NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDER); NEW_LINE
 				
 				PAUSE
 				break;

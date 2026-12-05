@@ -197,7 +197,7 @@ void printNamaSales(addrParent first, int index){
 		return;
 	}
 	else{
-		printf("%d. %s\n", index, first->DataParent.nama);
+		NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE "%d. %s\n", index+1, first->DataParent.nama); 
 		printNamaSales(first->nextParent, index+1);
 	}
 }
