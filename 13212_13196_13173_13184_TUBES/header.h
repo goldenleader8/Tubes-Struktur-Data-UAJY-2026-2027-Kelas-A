@@ -3,16 +3,6 @@
 #include <string.h>
 #include <stdbool.h>
 #include <conio.h>
-	// shortcut & organization
-#define PAUSE system("pause");
-#define CLEAR system("cls");
-#define FLUSH fflush(stdin);
-#define ERROR printf("\n\t[!] ");
-#define SUC_ADD printf("\n\t[+] ");
-#define SUC_RM printf("\n\t[-] ");
-#define NEW_LEFT_MARGIN printf("\n\t");
-#define NEW_LINE printf("\n");
-#define LEFT_MARGIN printf("\t");
 	// sigma color
 #define END "\x1b[0m"
 #define FORE_BLACK "\x1b[30m"
@@ -47,6 +37,17 @@
 #define BACK_BRIGHT_MAGENTA "\x1b[105m"
 #define BACK_BRIGHT_CYAN "\x1b[106m"
 #define BACK_BRIGHT_WHITE "\x1b[107m"
+	// shortcut & organization
+#define PAUSE system("pause");
+#define CLEAR system("cls");
+#define FLUSH fflush(stdin);
+#define ERROR printf(BACK_RED"\n\t[!]"END" "); 
+#define SUC_ADD printf(BACK_GREEN"\n\t[+]"END" ");
+#define SUC_RM printf(BACK_GREEN"\n\t[-]"END" ");
+#define NEW_LEFT_MARGIN printf("\n\t");
+#define NEW_LINE printf("\n");
+#define LEFT_MARGIN printf("\t");
+
 
 // Tipe Data
 typedef char string[128];
@@ -125,3 +126,8 @@ void deleteAllParent(addrParent *first);
 
 // Main
 int mainMenu();
+int stringToInteger(string input);
+double stringToDouble(string input);
+addrParent selectSales(addrParent first, string title);
+addrChild selectProperty(addrParent first, string title);
+bool isNomorUnique(addrParent first, int target);

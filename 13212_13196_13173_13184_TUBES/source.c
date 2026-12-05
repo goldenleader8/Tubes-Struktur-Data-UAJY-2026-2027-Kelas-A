@@ -319,16 +319,18 @@ void deleteAllParent(addrParent *first){
 	}
 }
 
+// Menu
 int mainMenu() {
 	int selected = 1;
 	int key;
 	
 	while (1) {
 		CLEAR
-		NEW_LEFT_MARGIN printf(BACK_WHITE"                                             "END);
-		NEW_LEFT_MARGIN printf(BACK_WHITE"        Sistem Informasi RealEstateXYZ       "END);
-		NEW_LEFT_MARGIN printf(BACK_WHITE"                PRO MAX 6000                 "END);
-		NEW_LEFT_MARGIN printf(BACK_WHITE"                                             "END);
+		
+		NEW_LEFT_MARGIN 		   printf(BACK_WHITE"                                             "END);
+		NEW_LEFT_MARGIN printf(BACK_WHITE FORE_BLACK"       Sistem Informasi RealEstateXYZ        "END);
+		NEW_LEFT_MARGIN printf(BACK_WHITE FORE_BLACK"                PRO MAX 6000                 "END);
+		NEW_LEFT_MARGIN 		   printf(BACK_WHITE"                                             "END);
 		NEW_LINE
 		
 		if (selected == 1) {
@@ -374,8 +376,10 @@ int mainMenu() {
 			NEW_LEFT_MARGIN printf("  Tampilan Seluruh Data ");
 		}
 		if (selected == 0) {
+			NEW_LEFT_MARGIN
 			NEW_LEFT_MARGIN printf(BACK_BRIGHT_BLACK"> Keluar "END);
 		} else {
+			NEW_LEFT_MARGIN
 			NEW_LEFT_MARGIN printf("  Keluar ");
 		}
 		NEW_LINE
@@ -387,7 +391,7 @@ int mainMenu() {
 				if (selected == 1) selected = 0;
 				else if (selected == 0) selected = 8;
 				else selected--;
-			} else if (key == 80) { // panas bawah
+			} else if (key == 80) { // pnah bawah
 				if (selected == 8) selected = 0;
 				else if (selected == 0) selected = 1;
 				else selected++;
@@ -398,5 +402,199 @@ int mainMenu() {
 	}
 }
 
+// ubah string ke int biar enak
+int stringToInteger(string input) {
+	int index = 0;
+	int converted_value = 0;
+	
+	if (!isAllAngka(input, 0)) {
+		return -1;
+	}
+	
+	while (input[index] != '\0') {
+		converted_value = (converted_value * 10) + (input[index] - '0');
+		index++;
+	}
+	
+	return converted_value;
+}
 
+double stringToDouble(string input) {
+	int index = 0;
+	double converted_value = 0;
+	
+	if (!isAllAngka(input, 0)) {
+		return -1;
+	}
+	
+	while (input[index] != '\0') {
+		converted_value = (converted_value * 10) + (input[index] - '0');
+		index++;
+	}
+	
+	return converted_value;
+}
 
+// seleksi sales case 2
+addrParent selectSales(addrParent first, string title) {
+	int selected = 1;
+	int key;
+	int total = countParent(first);
+	int index;
+	
+	addrParent sales_temp;
+	
+	if (total == 0) {
+		return NULL;
+	}
+	
+	while (1) {
+		CLEAR
+		
+		index = 1;
+		sales_temp = first;
+		
+		NEW_LINE // for "masukkan 0 ..." later
+		NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK" %s "END, title); NEW_LINE
+		NEW_LEFT_MARGIN printf("Pilih Sales:"); NEW_LINE		
+		
+		while (sales_temp != NULL) {
+			if (selected == index) {
+				NEW_LEFT_MARGIN printf(BACK_BRIGHT_BLACK"> [%s] %s "END, sales_temp->DataParent.NIP, sales_temp->DataParent.nama);
+			} else {
+				NEW_LEFT_MARGIN printf("  [%s] %s ", sales_temp->DataParent.NIP, sales_temp->DataParent.nama);
+			}
+			
+			sales_temp = sales_temp->nextParent;
+			index++;
+		}
+		
+		// khusus untuk KELUAR
+		NEW_LINE
+		if (selected == 0) {
+			NEW_LEFT_MARGIN printf(BACK_BRIGHT_BLACK"> Keluar "END);
+		} else {
+			NEW_LEFT_MARGIN printf("  Keluar ");
+		}
+		NEW_LINE
+		key = getch();
+
+		if (key == 224) { // kata google ini scan char arrow untuk windows 11, setelah 224 nanti difollow scan code per arrow
+			key = getch();
+			if (key == 72) { // panah atas
+				if (selected == 1) selected = 0;
+				else if (selected == 0) selected = total;
+				else selected--;
+			} else if (key == 80) { // pnah bawah
+				if (selected == total) selected = 0;
+				else if (selected == 0) selected = 1;
+				else selected++;
+			}
+		} else if (key == 13) { // enter
+			if (selected == 0) return NULL; // exit
+			
+			// prepare for search again after selection
+			sales_temp = first;
+			index = 1;
+			
+			while (sales_temp != NULL) {
+				if (index == selected) return sales_temp;
+				sales_temp = sales_temp->nextParent;
+				
+				index++;
+			}
+			
+			return NULL; // safety net
+		}
+	}
+}
+
+addrChild selectProperty(addrParent first, string title) {
+	int selected = 1;
+	int key;
+	int total;
+	int index;
+	
+	addrChild property_temp;
+	
+	if (!haveChild(first)) {
+		return NULL;
+	}
+	
+	total = countChild(first->firstChild);
+	
+	while (1) {
+		CLEAR
+		
+		index = 1;
+		property_temp = first->firstChild;
+		
+		NEW_LINE // for "masukkan 0 ..." later
+		NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK" %s "END, title); NEW_LINE
+		NEW_LEFT_MARGIN printf("Sales      : [%s] %s", first->DataParent.NIP, first->DataParent.nama); NEW_LINE
+		NEW_LINE	
+		NEW_LEFT_MARGIN printf("Pilih Properti:"); NEW_LINE
+		
+		while (property_temp != NULL) {
+			if (selected == index) {
+				NEW_LEFT_MARGIN printf(BACK_BRIGHT_BLACK"> [%d] %s (%s) = Rp%.2f"END, property_temp->DataChild.nomor, property_temp->DataChild.alamat, strcmpi(property_temp->DataChild.jenis, "tanah")? "Rumah" : "Tanah", property_temp->DataChild.harga);
+			} else {
+				NEW_LEFT_MARGIN printf("  [%d] %s (%s) = Rp%.2f"END, property_temp->DataChild.nomor, property_temp->DataChild.alamat, strcmpi(property_temp->DataChild.jenis, "tanah")? "Rumah" : "Tanah", property_temp->DataChild.harga);
+			}
+			
+			property_temp = property_temp->nextChild;
+			index++;
+		}
+		
+		// khusus untuk KELUAR
+		NEW_LINE
+		if (selected == 0) {
+			NEW_LEFT_MARGIN printf(BACK_BRIGHT_BLACK"> Keluar "END);
+		} else {
+			NEW_LEFT_MARGIN printf("  Keluar ");
+		}
+		NEW_LINE
+		key = getch();
+
+		if (key == 224) { // kata google ini scan char arrow untuk windows 11, setelah 224 nanti difollow scan code per arrow
+			key = getch();
+			if (key == 72) { // panah atas
+				if (selected == 1) selected = 0;
+				else if (selected == 0) selected = total;
+				else selected--;
+			} else if (key == 80) { // pnah bawah
+				if (selected == total) selected = 0;
+				else if (selected == 0) selected = 1;
+				else selected++;
+			}
+		} else if (key == 13) { // enter
+			if (selected == 0) return NULL; // exit
+			
+			// prepare for search again after selection
+			property_temp = first->firstChild;
+			index = 1;
+			
+			while (property_temp != NULL) {
+				if (index == selected) return property_temp;
+				property_temp = property_temp->nextChild;
+				
+				index++;
+			}
+			
+			return NULL; // safety net
+		}
+	}
+}
+
+// check every child in the mall if unique num
+bool isNomorUnique(addrParent first, int target) {
+	if (first == NULL) {
+		return true;
+	}
+	
+	if (findChild(first->firstChild, target) != NULL) {
+		return false;
+	}
+	
+	return isNomorUnique(first->nextParent, target);
+}
