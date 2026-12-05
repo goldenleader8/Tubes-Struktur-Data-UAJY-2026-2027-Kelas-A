@@ -206,7 +206,7 @@ void printNamaSales(addrParent first, int index){
 
 void printChildByJenis(string Pname, addrChild C, string jenis, int index){
 	if(C == NULL && index == 0){
-		NEW_LEFT_MARGIN LEFT_MARGIN printf("[-] %s tidak memiliki properti jenis %s yang belum terjual.", Pname, jenis); NEW_LINE
+		NEW_LEFT_MARGIN LEFT_MARGIN printf(FORE_RED"[-] %s tidak memiliki properti jenis %s yang belum terjual."END, Pname, jenis); NEW_LINE
 		return;
 	}
 	else if(C == NULL){

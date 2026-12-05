@@ -170,7 +170,7 @@ int main(){
 				if (strcmp(input1, "0") == 0) break;
 				
 				// JENIS PROPERTI <<<<<<<<<<<<<<<<<<<<<<<<<<<
-				result = selectJenisProperti("Tambah Properti ke Sales", type);
+				result = selectJenisProperti("Tambah Properti ke Sales", data_properti.jenis);
 				if (result == false) break;
 				
 				// ALAMAT <<<<<<<<<<<<<<<<<<<<<<<<<<<
