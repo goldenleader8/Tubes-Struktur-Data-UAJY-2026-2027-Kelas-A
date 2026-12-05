@@ -13,6 +13,8 @@ int main(){
 	int num;
 	int menu;
 	int idx = 0;
+	string type;
+	bool result;
 	
 	double input_double1;
 	
@@ -322,8 +324,6 @@ int main(){
 					break;
 				}
 				
-				CLEAR
-				
 				NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK" Daftar Nama Sales "END); NEW_LINE
 				NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDER); NEW_LINE
 				printNamaSales(parent_first, idx);
@@ -336,6 +336,27 @@ int main(){
 			case 6: {
 				CLEAR
 				
+				if (isEmpty(parent_first)) {
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					PAUSE
+					break;
+				}
+				
+				parent_temp1 = selectSales(parent_first, "Properti Belum Terjual Per Sales");
+				if (parent_temp1 == NULL) break;
+				
+				result = selectJenisProperti("Properti Belum Terjual Per Sales", type);
+				if (result == false) break;
+				
+				CLEAR
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK" Properti Belum Terjual Per Sales "END); NEW_LINE
+				NEW_LEFT_MARGIN LEFT_MARGIN printf("Sales : [%s] %s", parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama);
+				NEW_LEFT_MARGIN LEFT_MARGIN printf("Jenis : %s", type); NEW_LINE
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDER BORDER BORDER); NEW_LINE
+				printChildByJenis(parent_temp1->DataParent.nama, parent_temp1->firstChild, type, idx);
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDER BORDER BORDER); NEW_LINE
+				
+				NEW_LINE
 				PAUSE
 				break;
 			}

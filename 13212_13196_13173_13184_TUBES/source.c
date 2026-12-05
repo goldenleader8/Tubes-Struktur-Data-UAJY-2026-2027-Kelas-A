@@ -128,6 +128,7 @@ addrChild alokasiChild(dataChild DataChild){
 	C->nextChild=NULL;
 	return C;
 }
+
 addrChild findChild(addrChild C, int nomor){
 	if(C==NULL){
 		return NULL;
@@ -191,6 +192,7 @@ void insertLastChild(addrChild *C, dataChild DataChild){
 		insertLastChild(&(*C)->nextChild, DataChild);
 	}
 }
+
 //Fungsi Read
 void printNamaSales(addrParent first, int index){
 	if(first==NULL){
@@ -202,16 +204,20 @@ void printNamaSales(addrParent first, int index){
 	}
 }
 
-void printChildByJenis(addrChild C, string jenis, int index){
-	if(C==NULL){
+void printChildByJenis(string Pname, addrChild C, string jenis, int index){
+	if(C == NULL && index == 0){
+		NEW_LEFT_MARGIN LEFT_MARGIN printf("[-] %s tidak memiliki properti jenis %s yang belum terjual.", Pname, jenis); NEW_LINE
+		return;
+	}
+	else if(C == NULL){
 		return;
 	}
 	else if(strcmpi(C->DataChild.jenis, jenis)==0){
-		printf("%d. nomor: %d || alamat: %s || Harga: %lf\n",index, C->DataChild.nomor, C->DataChild.alamat, C->DataChild.harga);
-		printChildByJenis(C->nextChild, jenis, index+1);
+		NEW_LEFT_MARGIN LEFT_MARGIN printf("%d. nomor: %d || alamat: %s || Harga: Rp%lf\n",index+1, C->DataChild.nomor, C->DataChild.alamat, C->DataChild.harga); NEW_LINE
+		printChildByJenis(Pname, C->nextChild, jenis, index+1);
 	}
 	else{
-		printChildByJenis(C->nextChild, jenis, index);
+		printChildByJenis(Pname, C->nextChild, jenis, index);
 	}
 }
 
@@ -264,7 +270,6 @@ void updateChild(addrChild C, string jenis, string alamat, double harga){
 	}
 }
 
-
 //Fungsi Delete
 void deleteAtChild(addrChild *C, addrParent P, int nomor){
 	if(*C==NULL){
@@ -306,6 +311,7 @@ void deleteAllChild(addrChild *C, addrParent P){
 		deleteAllChild(C, P);
 	}
 }
+
 void deleteAllParent(addrParent *first){
 	if(isEmpty(*first)){
 		return;
@@ -582,6 +588,67 @@ addrChild selectProperty(addrParent first, string title) {
 			}
 			
 			return NULL; // safety net
+		}
+	}
+}
+
+bool selectJenisProperti(string title, string output){
+	int selected = 1;
+	int key;
+	int total = 2;
+	
+	while (1) {
+		CLEAR
+		
+		NEW_LINE
+		NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK" %s "END, title); NEW_LINE	
+		NEW_LEFT_MARGIN printf("Pilih Jenis Properti:"); NEW_LINE
+		
+		if (selected == 1) {
+			NEW_LEFT_MARGIN printf(BACK_BRIGHT_BLACK"> Rumah "END);
+		} else {
+			NEW_LEFT_MARGIN printf("  Rumah ");
+		}
+		
+		if (selected == 2) {
+			NEW_LEFT_MARGIN printf(BACK_BRIGHT_BLACK"> Tanah "END);
+		} else {
+			NEW_LEFT_MARGIN printf("  Tanah ");
+		}
+		
+		NEW_LINE
+		if (selected == 0) {
+			NEW_LEFT_MARGIN printf(BACK_BRIGHT_BLACK"> Keluar "END);
+		} else {
+			NEW_LEFT_MARGIN printf("  Keluar ");
+		}
+		NEW_LINE
+		key = getch();
+
+		if (key == 224) { 
+			key = getch();
+			if (key == 72) { 
+				if (selected == 1) selected = 0;
+				else if (selected == 0) selected = total;
+				else selected--;
+			} else if (key == 80) {
+				if (selected == total) selected = 0;
+				else if (selected == 0) selected = 1;
+				else selected++;
+			}
+		} else if (key == 13) { 
+			if(selected == 0){
+				output[0] = '\0'; //'\0' di awal membuat variabel string berakhir di awal
+				return false;
+			}
+			else if(selected == 1){
+				strcpy(output, "Rumah");
+				return true;
+			}
+			else if(selected == 2){
+				strcpy(output, "tanah");
+				return true;
+			}
 		}
 	}
 }

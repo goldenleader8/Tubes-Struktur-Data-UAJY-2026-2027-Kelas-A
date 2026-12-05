@@ -109,7 +109,7 @@ void insertLastChild(addrChild *C, dataChild DataChild);
 	
 //Fungsi Read
 void printNamaSales(addrParent first, int index);
-void printChildByJenis(addrChild C, string jenis, int index);
+void printChildByJenis(string Pname, addrChild C, string jenis, int index);
 void printDetailParent(addrParent P);
 void printDetailChild(addrChild C);
 void printAllParent(addrParent first);
@@ -120,7 +120,6 @@ void updateParent(addrParent P, string nama, string telepon);
 void updateChild(addrChild C, string jenis, string alamat, double harga);
 
 //Fungsi Delete
-
 void deleteAtChild(addrChild *C, addrParent P, int nomor);
 void deleteAtParent(addrParent *search, addrParent first, string NIP);
 void deleteAllChild(addrChild *C, addrParent P);
@@ -132,4 +131,5 @@ int stringToInteger(string input);
 double stringToDouble(string input);
 addrParent selectSales(addrParent first, string title);
 addrChild selectProperty(addrParent first, string title);
+bool selectJenisProperti(string title, string output);
 bool isNomorUnique(addrParent first, int target);
