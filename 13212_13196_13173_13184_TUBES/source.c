@@ -206,14 +206,14 @@ void printNamaSales(addrParent first, int index){
 
 void printChildByJenis(string Pname, addrChild C, string jenis, int index){
 	if(C == NULL && index == 0){
-		NEW_LEFT_MARGIN LEFT_MARGIN printf(FORE_RED"[-] %s tidak memiliki properti jenis %s yang belum terjual."END, Pname, jenis); NEW_LINE
+		NEW_LEFT_MARGIN LEFT_MARGIN printf(FORE_RED"Sales %s tidak memiliki properti jenis %s yang belum terjual."END, Pname, jenis); NEW_LINE
 		return;
 	}
 	else if(C == NULL){
 		return;
 	}
 	else if(strcmpi(C->DataChild.jenis, jenis)==0){
-		NEW_LEFT_MARGIN LEFT_MARGIN printf("%d. nomor: %d || alamat: %s || Harga: Rp%lf\n",index+1, C->DataChild.nomor, C->DataChild.alamat, C->DataChild.harga); NEW_LINE
+		NEW_LEFT_MARGIN LEFT_MARGIN printf("%d. nomor: %d || alamat: %s || Harga: Rp%.2f\n",index+1, C->DataChild.nomor, C->DataChild.alamat, C->DataChild.harga); NEW_LINE
 		printChildByJenis(Pname, C->nextChild, jenis, index+1);
 	}
 	else{
@@ -222,24 +222,31 @@ void printChildByJenis(string Pname, addrChild C, string jenis, int index){
 }
 
 void printDetailParent(addrParent P){
-	printf("NIP: %s\n",P->DataParent.NIP);
-	printf("Nama: %s\n",P->DataParent.nama);
-	printf("Nomor telepon: %s\n",P->DataParent.telepon);
-	printf("Total penjualan: %lf\n",P->DataParent.totalPenjualan);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf("NIP             : %s", P->DataParent.NIP);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf("Nama            : %s", P->DataParent.nama);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf("Nomor telepon   : %s", P->DataParent.telepon);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf("Total penjualan : Rp%.2f", P->DataParent.totalPenjualan);
 }
 
 void printDetailChild(addrChild C){
-	printf("Nomor: %d\n",C->DataChild.nomor);
-	printf("Jenis: %s\n",C->DataChild.jenis);
-	printf("Alamat: %s\n",C->DataChild.alamat);
-	printf("Harga: %lf\n",C->DataChild.harga);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE  "Nomor  : %d", C->DataChild.nomor);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE  "Jenis  : %s", C->DataChild.jenis);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE  "Alamat : %s", C->DataChild.alamat);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE  "Harga  : Rp%.2f", C->DataChild.harga);
+	NEW_LINE
 }
 
 void printAllParent(addrParent first){
 	if(first==NULL){
 		return;
 	}
+	NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDERSHORT BORDERSHORT);
 	printDetailParent(first);
+	if(haveChild(first)){
+		NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDERSHORT2 BORDERSHORT2);
+	} else {
+		NEW_LINE
+	}
 	printAllChild(first->firstChild);
 	printAllParent(first->nextParent);
 }

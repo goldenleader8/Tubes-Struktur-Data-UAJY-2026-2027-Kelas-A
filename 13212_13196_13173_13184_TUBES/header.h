@@ -38,7 +38,10 @@
 #define BACK_BRIGHT_CYAN "\x1b[106m"
 #define BACK_BRIGHT_WHITE "\x1b[107m"
 	// shortcut & organization
+#define BORDERSHORT "==========="
+#define BORDERSHORT2 "-----------"
 #define BORDER "==================="
+#define BORDER2 "-------------------"
 #define SPACE " "
 #define PAUSE system("pause");
 #define CLEAR system("cls");

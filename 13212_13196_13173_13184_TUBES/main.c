@@ -338,7 +338,6 @@ int main(){
 				printChildByJenis(parent_temp1->DataParent.nama, parent_temp1->firstChild, type, idx);
 				NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDER BORDER BORDER); NEW_LINE
 				
-				NEW_LINE
 				PAUSE
 				break;
 			}
@@ -346,12 +345,42 @@ int main(){
 			case 7: {
 				CLEAR
 				
+				if (isEmpty(parent_first)) {
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					PAUSE
+					break;
+				}
+				else if(!haveChild(parent_first)){
+					ERROR printf(FORE_RED"belum ada properti yang terdaftar"END); NEW_LINE
+					PAUSE
+					break;
+				}
+				
+				CLEAR
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK" Jumlah Total Properti per Jenis "END); NEW_LINE
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDER BORDER); NEW_LINE
+				NEW_LEFT_MARGIN LEFT_MARGIN printf("Rumah : %d properti", countChildByJenis(parent_first, "Rumah")); NEW_LINE
+				NEW_LEFT_MARGIN LEFT_MARGIN printf("Tanah : %d properti", countChildByJenis(parent_first, "Tanah")); NEW_LINE
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDER2 BORDER2); NEW_LINE
+				NEW_LEFT_MARGIN LEFT_MARGIN printf("Total : %d properti", countChildByJenis(parent_first, "Tanah") + countChildByJenis(parent_first, "Rumah")); NEW_LINE
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BORDER BORDER); NEW_LINE NEW_LINE 
+				
 				PAUSE
 				break;
 			}
 			
 			case 8: {
 				CLEAR
+				
+				if (isEmpty(parent_first)) {
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					PAUSE
+					break;
+				}
+				
+				CLEAR
+				NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK" Tampilan Seluruh Data "END); NEW_LINE
+				printAllParent(parent_first); NEW_LINE
 				
 				PAUSE
 				break;
