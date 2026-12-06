@@ -3,20 +3,17 @@
 int main(){
 	// var -------------------------------------
 	addrParent parent_first;
-	addrParent parent_temp1, parent_temp2;
+	addrParent parent_temp1;
 	addrChild child_temp1;
 	dataParent data_sales;
 	dataChild data_properti;
 
 	string input1;
 	
-	int num;
 	int menu;
 	int idx = 0;
 	string type;
 	bool result;
-	
-	double input_double1;
 	
 	// body ------------------------------------
 	inisialisasi(&parent_first);
@@ -350,7 +347,7 @@ int main(){
 					PAUSE
 					break;
 				}
-				else if(!haveChild(parent_first)){
+				else if(countChildByJenis(parent_first, "Rumah") + countChildByJenis(parent_first, "Tanah") == 0){
 					ERROR printf(FORE_RED"belum ada properti yang terdaftar"END); NEW_LINE NEW_LINE
 					PAUSE
 					break;

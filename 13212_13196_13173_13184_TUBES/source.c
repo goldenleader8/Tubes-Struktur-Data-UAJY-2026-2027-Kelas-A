@@ -653,7 +653,7 @@ bool selectJenisProperti(string title, string output){
 				return true;
 			}
 			else if(selected == 2){
-				strcpy(output, "tanah");
+				strcpy(output, "Tanah");
 				return true;
 			}
 		}
