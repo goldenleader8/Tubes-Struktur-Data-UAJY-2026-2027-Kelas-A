@@ -47,6 +47,7 @@ bool isParentValid(addrParent first, dataParent DataParent){
 		return isParentValid(first->nextParent, DataParent);
 	}
 }
+
 int countParent(addrParent first){
 	if(first==NULL){
 		return 0;
@@ -55,6 +56,7 @@ int countParent(addrParent first){
 		return 1 + countParent(first->nextParent);
 	}
 }
+
 int countChild(addrChild C){
 	if(C==NULL){
 		return 0;
@@ -159,6 +161,7 @@ int countChildByJenisPerParent(addrChild C, string jenis){
 		return 0+countChildByJenisPerParent(C->nextChild, jenis);
 	}
 }
+
 bool isJenisValid(string jenis){
 	return (strcmpi(jenis, "tanah")== 0 || strcmpi(jenis, "rumah")== 0);
 }

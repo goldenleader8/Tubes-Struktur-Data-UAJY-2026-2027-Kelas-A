@@ -122,7 +122,7 @@ int main(){
 				insertLastParent(&parent_first, data_sales);
 				
 				NEW_LEFT_MARGIN
-				SUC_ADD printf(FORE_GREEN"sales [%s:%s] berhasil ditambahkan"END, data_sales.NIP, data_sales.nama); NEW_LINE
+				SUC_ADD printf(FORE_GREEN"sales [%s:%s] berhasil ditambahkan"END, data_sales.NIP, data_sales.nama); NEW_LINE NEW_LINE 
 				
 				PAUSE
 				break;
