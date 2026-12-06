@@ -28,7 +28,7 @@ int main(){
 			default: {
 				CLEAR
 				
-				ERROR printf("menu invalid"); NEW_LINE
+				ERROR printf("menu invalid"); NEW_LINE NEW_LINE
 
 				PAUSE
 				break;
@@ -42,7 +42,7 @@ int main(){
 				}
 				NEW_LEFT_MARGIN LEFT_MARGIN printf(BACK_WHITE FORE_BLACK"250713212 - 250713196 - 250713173 - 250713184"END);
 				
-				NEW_LINE
+				NEW_LINE NEW_LINE
 				PAUSE
 				return 0;
 			}
@@ -60,10 +60,10 @@ int main(){
 					if (strcmp(data_sales.NIP, "0") == 0) break;
 					
 					if (!isAllAngka(data_sales.NIP, 0))	{
-						ERROR printf(FORE_RED "NIP harus berupa angka dan tidak kosong" END); NEW_LINE
+						ERROR printf(FORE_RED "NIP harus berupa angka dan tidak kosong" END); NEW_LINE NEW_LINE
 						PAUSE
 					} else if (findParent(parent_first, data_sales.NIP) != NULL) {
-						ERROR printf(FORE_RED "NIP <%s> sudah terdaftar" END, data_sales.NIP); NEW_LINE
+						ERROR printf(FORE_RED "NIP <%s> sudah terdaftar" END, data_sales.NIP); NEW_LINE NEW_LINE
 						PAUSE
 					} else {
 						break;
@@ -82,7 +82,7 @@ int main(){
 					if (strcmp(data_sales.nama, "0") == 0) break;
 					
 					if (strlen(data_sales.nama) <= 0) {
-						ERROR printf(FORE_RED "nama tidak boleh kosong" END); NEW_LINE
+						ERROR printf(FORE_RED "nama tidak boleh kosong" END); NEW_LINE NEW_LINE
 						PAUSE
 					} else {
 						break;
@@ -102,10 +102,10 @@ int main(){
 					if (strcmp(data_sales.telepon, "0") == 0) break;
 					
 					if (!isAllAngka(data_sales.telepon, 0)) {
-						ERROR printf(FORE_RED"nomor telepon harus angka dan tidak kosong"END); NEW_LINE
+						ERROR printf(FORE_RED"nomor telepon harus angka dan tidak kosong"END); NEW_LINE NEW_LINE
 						PAUSE
 					} else if (!isParentValid(parent_first, data_sales)) {
-						ERROR printf(FORE_RED"nomor telepon <%s> sudah ada"END, data_sales.telepon); NEW_LINE
+						ERROR printf(FORE_RED"nomor telepon <%s> sudah ada"END, data_sales.telepon); NEW_LINE NEW_LINE
 						PAUSE
 					} else {
 						break;
@@ -135,7 +135,7 @@ int main(){
 				CLEAR
 				
 				if (isEmpty(parent_first)) {
-					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE NEW_LINE
 					PAUSE
 					break;
 				}
@@ -156,10 +156,10 @@ int main(){
 					if (strcmp(input1, "0") == 0) break;
 					
 					if (!isAllAngka(input1, 0)) {
-						ERROR printf(FORE_RED"nomor properti harus berupa angka"END); NEW_LINE
+						ERROR printf(FORE_RED"nomor properti harus berupa angka"END); NEW_LINE NEW_LINE
 						PAUSE
 					} else if (!isNomorUnique(parent_first, stringToInteger(input1))) {
-						ERROR printf(FORE_RED"nomor properti <%s> sudah ada di database"END, input1); NEW_LINE
+						ERROR printf(FORE_RED"nomor properti <%s> sudah ada di database"END, input1); NEW_LINE NEW_LINE
 						PAUSE
 					} else {
 						data_properti.nomor = stringToInteger(input1);
@@ -187,7 +187,7 @@ int main(){
 					if (strcmp(data_properti.alamat, "0") == 0) break;
 					
 					if (strlen(data_properti.alamat) <= 0) {
-						ERROR printf(FORE_RED"alamat tidak boleh kosong"END); NEW_LINE
+						ERROR printf(FORE_RED"alamat tidak boleh kosong"END); NEW_LINE NEW_LINE
 						PAUSE
 					} else {
 						break;
@@ -211,7 +211,7 @@ int main(){
 					if (strcmp(input1, "0") == 0) break;
 					
 					if (!isAllAngka(input1, 0)) {
-						ERROR printf(FORE_RED"harga harus berupa angka"END); NEW_LINE
+						ERROR printf(FORE_RED"harga harus berupa angka"END); NEW_LINE NEW_LINE
 						PAUSE
 					} else {
 						data_properti.harga = stringToDouble(input1);
@@ -246,7 +246,7 @@ int main(){
 				CLEAR
 				
 				if (isEmpty(parent_first)) {
-					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE NEW_LINE
 					PAUSE
 					break;
 				}
@@ -279,7 +279,7 @@ int main(){
 				CLEAR
 				
 				if (isEmpty(parent_first)) {
-					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE NEW_LINE
 					PAUSE
 					break;
 				}
@@ -301,7 +301,7 @@ int main(){
 				CLEAR
 				
 				if (isEmpty(parent_first)) {
-					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE NEW_LINE
 					PAUSE
 					break;
 				}
@@ -319,7 +319,7 @@ int main(){
 				CLEAR
 				
 				if (isEmpty(parent_first)) {
-					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE NEW_LINE
 					PAUSE
 					break;
 				}
@@ -346,12 +346,12 @@ int main(){
 				CLEAR
 				
 				if (isEmpty(parent_first)) {
-					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE NEW_LINE
 					PAUSE
 					break;
 				}
 				else if(!haveChild(parent_first)){
-					ERROR printf(FORE_RED"belum ada properti yang terdaftar"END); NEW_LINE
+					ERROR printf(FORE_RED"belum ada properti yang terdaftar"END); NEW_LINE NEW_LINE
 					PAUSE
 					break;
 				}
@@ -373,7 +373,7 @@ int main(){
 				CLEAR
 				
 				if (isEmpty(parent_first)) {
-					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE
+					ERROR printf(FORE_RED"belum ada sales yang terdaftar"END); NEW_LINE NEW_LINE 
 					PAUSE
 					break;
 				}
