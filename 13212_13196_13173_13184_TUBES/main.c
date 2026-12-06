@@ -236,7 +236,7 @@ int main(){
 				insertLastChild(&parent_temp1->firstChild, data_properti);
 				
 				NEW_LEFT_MARGIN
-				SUC_ADD printf(FORE_GREEN"properti [%d:%s] berhasil ditambahkan ke sales [%s] %s"END, data_properti.nomor, data_properti.alamat, parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama); NEW_LINE
+				SUC_ADD printf(FORE_GREEN"properti [%d:%s] berhasil ditambahkan ke sales [%s] %s"END, data_properti.nomor, data_properti.alamat, parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama); NEW_LINE NEW_LINE
 				
 				PAUSE
 				break;
@@ -256,7 +256,7 @@ int main(){
 				if (parent_temp1 == NULL) break;
 				
 				if (!haveChild(parent_temp1)) {
-					ERROR printf(FORE_RED"sales [%s] %s belum mempunyai properti"END, parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama); NEW_LINE
+					ERROR printf(FORE_RED"sales [%s] %s belum mempunyai properti"END, parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama); NEW_LINE NEW_LINE
 					PAUSE
 					break;
 				}
@@ -267,9 +267,9 @@ int main(){
 				
 				// SOLD <<<<<<<<<<<<<<<<<<<<<<<<<<<
 				NEW_LEFT_MARGIN
-				SUC_RM printf(FORE_GREEN"properti [%d:%s] milik sales [%s] %s telah terjual (+Rp%.2f)"END, child_temp1->DataChild.nomor, child_temp1->DataChild.alamat, parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama, child_temp1->DataChild.harga);
+				SUC_RM printf(FORE_GREEN"Properti [%d:%s] milik sales [%s] %s telah terjual (+Rp%.2f)"END, child_temp1->DataChild.nomor, child_temp1->DataChild.alamat, parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama, child_temp1->DataChild.harga);
 				deleteAtChild(&parent_temp1->firstChild, parent_temp1, child_temp1->DataChild.nomor);
-				NEW_LEFT_MARGIN printf("   "FORE_GREEN"total penjualan [%s] %s : Rp%.2f"END, parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama, parent_temp1->DataParent.totalPenjualan); NEW_LINE
+				NEW_LEFT_MARGIN printf("   "FORE_GREEN" Total penjualan [%s] %s : Rp%.2f"END, parent_temp1->DataParent.NIP, parent_temp1->DataParent.nama, parent_temp1->DataParent.totalPenjualan); NEW_LINE NEW_LINE
 				
 				PAUSE
 				break;

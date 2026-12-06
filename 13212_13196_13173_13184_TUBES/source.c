@@ -229,10 +229,10 @@ void printDetailParent(addrParent P){
 }
 
 void printDetailChild(addrChild C){
-	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE  "Nomor  : %d", C->DataChild.nomor);
-	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE  "Jenis  : %s", C->DataChild.jenis);
-	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE  "Alamat : %s", C->DataChild.alamat);
-	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE  "Harga  : Rp%.2f", C->DataChild.harga);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE"Nomor  : %d", C->DataChild.nomor);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE"Jenis  : %s", C->DataChild.jenis);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE"Alamat : %s", C->DataChild.alamat);
+	NEW_LEFT_MARGIN LEFT_MARGIN printf(SPACE SPACE"Harga  : Rp%.2f", C->DataChild.harga);
 	NEW_LINE
 }
 
